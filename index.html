@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6weeks - Тестова форма</title>
+
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 500px;
+      overflow: hidden;
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .header {
+      background: linear-gradient(90deg, #1a237e, #283593);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .header p {
+      opacity: 0.9;
+      font-size: 15px;
+    }
+
+    .form-container {
+      padding: 40px;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #2d3748;
+      font-size: 15px;
+    }
+
+    .required::after {
+      content: " *";
+      color: #e53e3e;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      background: #f8fafc;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: #4299e1;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+    }
+
+    .form-control.error {
+      border-color: #e53e3e;
+      background: #fff5f5;
+    }
+
+    .error-message {
+      color: #e53e3e;
+      font-size: 14px;
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      display: none;
+    }
+
+    .error-message.show {
+      display: flex;
+    }
+
+    textarea.form-control {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      background: linear-gradient(90deg, #1a237e, #283593);
+      color: white;
+      border: none;
+      padding: 16px 30px;
+      border-radius: 10px;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.3s ease;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(26, 35, 126, 0.2);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .success-message {
+      background: #c6f6d5;
+      color: #22543d;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 20px;
+      display: none;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .success-message.show {
+      display: flex;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 20px;
+      color: #718096;
+      font-size: 14px;
+      border-top: 1px solid #e2e8f0;
+      background: #f8fafc;
+    }
+
+    @media (max-width: 600px) {
+      .form-container {
+        padding: 30px 20px;
+      }
+
+      .header {
+        padding: 25px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>📋 Тестова форма</h1>
+      <p>Заповніть форму для відправки на 6weeks.13h@gmail.com</p>
+    </div>
+
+    <div class="form-container">
+      <form id="contactForm">
+        <div class="form-group">
+          <label for="name">👤 Ім'я (необов'язково)</label>
+          <input type="text" id="name" class="form-control" placeholder="Введіть ваше ім'я">
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="required">📧 Email</label>
+          <input type="email" id="email" class="form-control" placeholder="example@gmail.com" required>
+          <div class="error-message" id="emailError">
+            <span>⚠️</span> Будь ласка, введіть коректну email адресу
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="message">💬 Повідомлення (необов'язково)</label>
+          <textarea id="message" class="form-control" placeholder="Введіть ваше повідомлення..."></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">
+          <span>📨</span> Надіслати форму
+        </button>
+
+        <div class="success-message" id="successMessage">
+          <span style="font-size: 24px;">✅</span>
+          <div>
+            <strong>Успішно відправлено!</strong><br>
+            Лист надіслано на адресу 6weeks.13h@gmail.com
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="footer">
+      <p>Тестове завдання • Використовує EmailJS для відправки</p>
+    </div>
+  </div>
+
+  <script>
+
+    emailjs.init("v_hdpJuSad0Gcm8Rb");
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const form = document.getElementById('contactForm');
+      const emailInput = document.getElementById('email');
+      const emailError = document.getElementById('emailError');
+      const submitBtn = document.getElementById('submitBtn');
+      const successMessage = document.getElementById('successMessage');
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+      emailInput.addEventListener('input', function () {
+        const value = this.value.trim();
+
+        if (value === '') {
+          this.classList.remove('error');
+          emailError.classList.remove('show');
+        } else if (emailRegex.test(value)) {
+          this.classList.remove('error');
+          emailError.classList.remove('show');
+        } else {
+          this.classList.add('error');
+          emailError.classList.add('show');
+        }
+      });
+
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        const name = document.getElementById('name').value.trim();
+        const email = emailInput.value.trim();
+        const message = document.getElementById('message').value.trim();
+        const date = new Date().toLocaleString('uk-UA');
+
+
+        if (!email) {
+          emailInput.classList.add('error');
+          emailError.classList.add('show');
+          emailInput.focus();
+          return;
+        }
+
+        if (!emailRegex.test(email)) {
+          emailInput.classList.add('error');
+          emailError.classList.add('show');
+          emailInput.focus();
+          return;
+        }
+
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>⏳</span> Відправляємо...';
+
+        try {
+
+          const response = await emailjs.send(
+            "service_5ah675b",
+            "template_rc2ms6b",
+            {
+              to_email: "6weeks.13h@gmail.com",
+              name: name || "Не вказано",
+              email: email,
+              message: message || "Не вказано",
+              date: date
+            }
+          );
+
+          console.log('Успішно відправлено!', response);
+
+
+          successMessage.classList.add('show');
+          form.reset();
+
+
+          setTimeout(() => {
+            successMessage.classList.remove('show');
+          }, 5000);
+
+        } catch (error) {
+          console.error('Помилка відправки:', error);
+          alert('Сталася помилка при відправці форми. Спробуйте ще раз.');
+        } finally {
+
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<span>📨</span> Надіслати форму';
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
